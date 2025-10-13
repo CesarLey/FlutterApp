@@ -17,7 +17,11 @@ class MyApp extends StatelessWidget {
         title: 'Namer App',
         theme: ThemeData(
           useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 23, 191, 225)),
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: const Color(0xFF00FFFF), // Cyan del logo
+            brightness: Brightness.dark,
+          ),
+          scaffoldBackgroundColor: const Color(0xFF2D2D2D), // Gris oscuro del logo
         ),
         home: MyHomePage(),
       ),
@@ -93,6 +97,31 @@ class GeneratorPage extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center, 
         children: [
+          // Logo de la app
+          Container(
+            width: 120,
+            height: 120,
+            margin: EdgeInsets.only(bottom: 30),
+            child: Image.asset(
+              'assets/images/logo.png',
+              fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  width: 120,
+                  height: 120,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[800],
+                    borderRadius: BorderRadius.circular(60),
+                  ),
+                  child: Icon(
+                    Icons.image_not_supported,
+                    color: Colors.cyan,
+                    size: 60,
+                  ),
+                );
+              },
+            ),
+          ),
           BigCard(pair: pair), 
           SizedBox(height: 10), 
 
